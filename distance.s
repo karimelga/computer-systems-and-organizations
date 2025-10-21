@@ -41,14 +41,12 @@ product:
 	add $0x01, %rsi
 	neg %rsi
 	add $0x01, %rsi
-	push %r12
-	mov %rdi, %r12
+	mov %rdi, %r8
 	loop:
-		add %r12, %rdi
+		add %r8, %rdi
 		add $0x01, %rsi
 		jne loop
 	mov %rdi, %rax
-	pop %r12
 	retq
 
 	argiszero:
@@ -85,17 +83,15 @@ power:
 	add $0x01, %rsi
 	neg %rsi
 	mov %rsi, %r11
-	push %r13
 	mov %rdi, %rsi
-	mov %rdi, %r13
+	mov %rdi, %r9
 	add $0x01, %r11
 	loop:
 		call product
-		mov %r13, %rsi
+		mov %r9, %rsi
 		add $0x01, %r11
 		jne loop
 	mov %rdi, %rax
-	pop %r13
 	retq
 
 	expiszero:
