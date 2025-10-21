@@ -45,7 +45,7 @@ product:
 	mov %rdi, %r12
 	loop:
 		add %r12, %rdi
-		add %0x01, %rsi
+		add $0x01, %rsi
 		jne loop
 	mov %rdi, %rax
 	pop %r12
@@ -82,8 +82,8 @@ power:
 	add $0x01, %rsi
 	je expisone
 	neg %rsi
-	add %0x01, %rsi
-	
+	add $0x01, %rsi
+	neg %rsi
 	mov %rsi, %r11
 	push %r13
 	mov %rdi, %rsi
