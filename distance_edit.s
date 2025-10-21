@@ -111,11 +111,12 @@ distance:
 	mov $0x02, %rsi
 	mov %rdx, %rdi
 	call power
-	mov %rax, %r8
+	push %rax
 	mov %rcx, %rdi
 	mov $0x02, %rsi
 	call power
-	add  %r8, %rax
+	pop %r8
+	add %r8, %rax
 	retq
 	
 
