@@ -42,10 +42,10 @@ product:
 	neg %rsi
 	add $0x01, %rsi
 	mov %rdi, %r8
-	loop:
+	loop2:
 		add %r8, %rdi
 		add $0x01, %rsi
-		jne loop
+		jne loop2
 	mov %rdi, %rax
 	retq
 
@@ -115,7 +115,7 @@ power:
 distance:
 	sub %rdi, %rdx
 	sub %rsi, %rcx
-	mov %0x02, %rsi
+	mov $0x02, %rsi
 	mov %rdx, %rdi
 	call power
 	mov %rax, %r8
