@@ -28,27 +28,32 @@ product:
 
 	neg %rdi
 	add $0x01, %rdi
-	je argisone
+	je argisone1
 
 	neg %rdi
 	add $0x01, %rdi
 
 	neg %rsi
 	add $0x01, %rsi
-	je argisone
+	je argisone2
 
 	neg %rsi
 	add $0x01, %rsi
 	neg %rsi
 	add $0x01, %rsi
+	push %r12
 	mov %rdi, %r12
 	loop:
 		add %r12, %rdi
 		add %0x01, %rsi
 		jne loop
 	mov %rdi, %rax
+	pop %r12
 	retq
 
+	argiszero:
+	mov $0x00, %rax
+	retq
 
 
 	argisone1:
@@ -72,14 +77,15 @@ power:
 
 	# TO DO: write this function
 	cmp $0x00, %rsi
-	je expiszero:
+	je expiszero
 	neg %rsi
 	add $0x01, %rsi
-	je expisone:
+	je expisone
 	neg %rsi
 	add %0x01, %rsi
 	
 	mov %rsi, %r11
+	push %r13
 	mov %rdi, %rsi
 	mov %rdi, %r13
 	add $0x01, %r11
@@ -89,6 +95,7 @@ power:
 		add $0x01, %r11
 		jne loop
 	mov %rdi, %rax
+	pop %r13
 	retq
 
 	expiszero:
