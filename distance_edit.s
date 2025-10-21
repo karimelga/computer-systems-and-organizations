@@ -82,7 +82,7 @@ power:
 	pushq %rdi
 	subq $0x01, %rsi
 	callq power
-	popq rdi
+	popq %rdi
 	movq %rax, %rsi
 	callq product
 	retq
@@ -105,6 +105,7 @@ power:
 
 	.globl	distance
 distance:
+	mov $0x00, %rax
 	sub %rdi, %rdx
 	sub %rsi, %rcx
 	mov $0x02, %rsi
