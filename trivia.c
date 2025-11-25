@@ -1,4 +1,5 @@
-/**
+   
+/*
  * CS2130 Lab 10 - Fall 2025 - Memory Errors
  *
  * Our Trivia game is fun!  But, we should have been more careful
@@ -13,7 +14,7 @@
 #include "trivia.h"
 
 // Global variable
-questionData questions[10];
+questionData questions[30];
 
 void requestName(char *name) {
     
@@ -26,7 +27,6 @@ void requestName(char *name) {
     for (int i = 0; i < strlen(name); i++)
         if (name[i] == '\n')
             name[i] = '\0';
-
    // return name;
 }
 
@@ -106,24 +106,29 @@ int readTriviaQuestions(char *category, int numQuestions) {
     for (int i = 0; i < numQuestions; i++) {
 
         // Request enough space for a questionData on the heap
-        questionData *question = malloc(17);
+        //questionData *question = malloc(17);
+	questionData *question = malloc(sizeof(questionData));
 
         // Read question from the file
-        char *line = fgets(question->text, 4096, data); 
-
+        //char *line = fgets(question->text, 4096, data); 
+	char *line = fgets(question->text, sizeof(question->text), data);
+	char *line2 = malloc(4096);
+	
         for (int j = 0; j < 4; j++) {
-            line = fgets(buffer, 4096, data);
-            question->answers[j] = line; // seems suspect, but we're at least getting the new line?
+            // was char *line2 = fgets(buffer, 4096, data);
+	    char *line2 = fgets(buffer, 1024, data);
+            question->answers[j] = line2; // seems suspect, but we're at least getting the new line?
         }
 
         // Shuffle the possible answers so they are in a random order
         question->correct = shufflePointers((void **) question->answers, 4);
 
         // Now that we're done reading the question, we don't need it anymore
-        free(question);
+        //free(question);
 
         // Copy the question to the array
         memcpy(&questions[i], question, sizeof(questionData));
+	free(question);
     }
 
     return readok; 
@@ -131,7 +136,7 @@ int readTriviaQuestions(char *category, int numQuestions) {
 
 int main() {
     int numQuestions = 30;
-    char category[10];
+    char category[12]; //should be 12 since boardgames is 10 characters
     int gameLength = 0;
    
     // Welcome Statement 
@@ -141,16 +146,17 @@ int main() {
     puts("Time to get started!");
 
     // Ask the user's name
-    char name[100];
+    char *name = calloc(100,1); //dont want it on the stack
+    //char name[100];
     requestName(name);
-    //seedRandomNumber(); // this is a strange function!
+    seedRandomNumber(); // this is a strange function!
 
     // Print a greeting, then let them know how many questions we're reading
     printf("Hello %s! We'll now read %d questions from a category of your choice!\n\n", name, numQuestions);
 
     // Ask for a category
     puts("Enter a category to get started (computing or boardgames):");
-    fgets(category, 20, stdin);
+    fgets(category, 12, stdin); //gets the next 20 bytes but should be 11,
     // What happens if they enter something different?  Oops! 
 
     // Load the questions -- do these numbers add up?
