@@ -76,8 +76,8 @@ void shuffleQuestions(int numQuestions) {
         return;
 
     // We need the size of a questionData struct. It's 17 (2 pointers and a char)
-    size_t questionSize = 17; 
-
+    //was size_t questionSize = 17; 
+    size_t questionSize = sizeof(questionData);
     // Shuffle the array of question structs 
     for (size_t i = 0; i < numQuestions-1; i++) {
         size_t randomNumber = (size_t) rand();
@@ -101,23 +101,26 @@ int readTriviaQuestions(char *category, int numQuestions) {
         return nofile;
 
     // Read through the file
-    char buffer[4096];
-    int i = 0;
+    //char buffer[4096];
+    //int i = 0;
     for (int i = 0; i < numQuestions; i++) {
 
         // Request enough space for a questionData on the heap
         //questionData *question = malloc(17);
 	questionData *question = malloc(sizeof(questionData));
 
+	//question->text = malloc(300);
+	
         // Read question from the file
-        //char *line = fgets(question->text, 4096, data); 
+        //was char *line = fgets(question->text, 4096, data); 
 	char *line = fgets(question->text, sizeof(question->text), data);
-	char *line2 = malloc(4096);
+	
 	
         for (int j = 0; j < 4; j++) {
             // was char *line2 = fgets(buffer, 4096, data);
-	    char *line2 = fgets(buffer, 1024, data);
-            question->answers[j] = line2; // seems suspect, but we're at least getting the new line?
+	    question->answers[j] = malloc(1024);
+	    fgets(question->answers[j],1024,data);
+            //question->answers[j] = line2; // seems suspect, but we're at least getting the new line?
         }
 
         // Shuffle the possible answers so they are in a random order
