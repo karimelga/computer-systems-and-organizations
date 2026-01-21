@@ -1,0 +1,32 @@
+mov $0xff, %r0
+mov %r0, %r1
+mov $0x1, %r2
+mov $0x2, %r3
+neg %r0         
+add $0x02, %r0	
+jump $r0, $0xa
+mov $0x01, 0xff
+halt
+mov $0xff, %r0      
+neg %r0
+add $0x03, %r0  
+jump %r0, 0x10 
+mov $0x01,(0xff)
+halt
+mov $0xff, %r0 
+neg %r0
+add $0x03, %r0
+add $0x01, %r0
+add %r3, %r2    
+jump %r0, 0x18 
+mov %r3, (0xff)
+halt
+add $0x01, %r0
+add %r2, %r3
+jump %r0,0x13
+mov %r2, (0xff)
+halt
+
+
+
+

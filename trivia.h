@@ -16,7 +16,7 @@ enum { readok, nofile };
 typedef struct {
     char text[300];
     char correct;
-    char *answers[2];
+    char *answers[4];
 } questionData;
 
 /**

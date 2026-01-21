@@ -1,0 +1,40 @@
+#include <stdio.h>	
+#include <sys/socket.h> 
+#include <arpa/inet.h>  
+#include <unistd.h>
+#include <stdlib.h> //atoi 
+
+
+int main(int argc, char *argv[]){
+    /*
+        Initalize struct sockaddr_in to contain IP address and port number of server. 
+        Remember to read values from argv. (You also need to convert it from 
+        a string to an int, so the atoi function is very helpful)
+     */
+struct sockaddr_in{
+const char *ip_address;
+const char *port_number;
+};
+
+
+struct sockaddr_in *sockaddr = malloc(sizeof(sockaddr));
+
+    //Create Socket  (Remember to check the return value to see if an error occured) 
+    int client_fd = socket(AF_INET, SOCK_STREAM);
+	if (client_fd < 0){
+	printf("Socket creation was unsuccessfull. Returned %d\n", 1);
+	return 1;
+    }
+    //Connect to Remote server 
+    sockaddr->ip_address = argv[1]; //
+    sockaddr->port_number = argv[2]; //
+	
+
+
+    //Read message from server (Note: The server sends multiple messages, so you might need a loop)
+    
+    
+    //Close socket and free anything you malloced
+
+
+}

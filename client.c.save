@@ -1,0 +1,27 @@
+#include <stdio.h>	
+#include <sys/socket.h> 
+#include <arpa/inet.h>  
+#include <unistd.h>
+#include <stdlib.h> //atoi 
+
+
+int main(int argc, char *argv[]){
+    /*
+        Initalize struct sockaddr_in to contain IP address and port number of server. 
+        Remember to read values from argv. (You also need to convert it from 
+        a string to an int, so the atoi function is very helpful)
+     */
+struct sockaddr_in(const char *ip_add, const char *port_number){
+    //Create Socket  (Remember to check the return value to see if an error occured) 
+    int client_fd = int(
+    
+    //Connect to Remote server 
+    
+    
+    //Read message from server (Note: The server sends multiple messages, so you might need a loop)
+    
+    
+    //Close socket and free anything you malloced
+
+
+}
